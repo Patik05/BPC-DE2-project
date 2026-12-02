@@ -188,3 +188,6 @@ Extra visual danger indicator, that turns red when the distance of the sensor an
 
 ## References
 1. Micropython. [Micropython official site](https://micropython.org/)
+2. R. Sánchez. [micropython-hcsr04 library](https://github.com/rsc1975/micropython-hcsr04)
+3. Random Nerd Tutorials. [MicroPython BME280 library](https://randomnerdtutorials.com/micropython-bme280-esp32-esp8266/)
+4. T. Fryza. [sh1106.py, BPC-DE2 course materials](https://github.com/tomas-fryza/esp-micropython/blob/main/modules/sh1106.py)
