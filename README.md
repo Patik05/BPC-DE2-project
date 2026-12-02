@@ -5,9 +5,9 @@ Project for the bachelor subject Digital Electronics 2, 2026 <br>
 ## Team members and the work
 | Name | Responsibility |
 | :--- | :------------- |
-| [Patrik Malý](https://github.com/Patik05) | Responsible for the documentation. |
-| [David Kovář](https://github.com/Lidong9) | Responsible for the code. |
-| [Samuel Adamec](https://github.com/afflorld) | Responsible for the code, circuit diagram. |
+| [Patrik Malý](https://github.com/Patik05) | Responsible for the documentation, block diagram. |
+| [David Kovář](https://github.com/Lidong9) | Responsible for the code and tests, video. |
+| [Samuel Adamec](https://github.com/afflorld) | Responsible for the code, circuit diagram, poster. |
 
 ## The problem
 Modern real-world vehicles (like cars) use sensors in order to detect a possible obstacle in the cars way and warn the driver of a possible colision. But not all situations are ideal and ultrasound sensors can have problems with detection.
@@ -99,7 +99,7 @@ The function serves to run the main part of the program, using all the project l
 
 #### sh1106.py
 
-[Imported library](https://github.com/tomas-fryza/esp-micropython/blob/main/modules/sh1106.py) Simplifies the usage of the OLED SSD1306 display. 
+[Imported library](https://github.com/tomas-fryza/esp-micropython/blob/main/modules/sh1106.py) Simplifies the usage of the OLED SH1106 display. 
 
 #### Built-in MicroPython modules
 
@@ -148,8 +148,8 @@ A cheap ultrasound sensor that comes with most microcontroller/microprocessor ki
 
 
 
-<img src="images/OLED_disp.webp " alt="SSD1306_OLED_Display" width="200"/>
-<i>SSD1306 OLED Display</i>
+<img src="images/OLED_disp.webp " alt="SH1106_OLED_Display" width="200"/>
+<i>SH1106 OLED Display</i>
 
 Small OLED display with 4 pins. Again, easy to use. Its easibility of use is also well documented in [doc. Tomas's repository](https://gitlab.fekt.vut.cz/fryza/micropython-course-labs/-/tree/main/lab6-serial?ref_type=heads). The main disadvantage of this module is its small screen. Therefore it does not give us too much room to put information on it.
 <br>
