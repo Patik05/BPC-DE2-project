@@ -172,8 +172,7 @@ Extra visual danger indicator, that turns red when the distance of the sensor an
 <br>
 
 ## Poster
-[Project poster]()<br>
-<i>Pre-prepared part, thus not yet implemented</i>
+[![Project poster](images/poster.png)](images/poster.pdf)
 
 ## Showcase video
 [Showcase video](https://youtube.com/shorts/WLNbI5G10A0?feature=share)<br>
