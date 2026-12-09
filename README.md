@@ -81,6 +81,22 @@ The script turns on the red (GP14), green (GP15) and blue (GP16) channel one aft
 - Copy the contents of src/ folder onto the board except [main.py](src/main.py).
 - Open the [main.py](src/main.py) in the editor and run (for VSCode, not simply pressing F5, but instead the "Run" command on the bottom left of the editor)
 
+## Build the Sphinx documentation
+
+The Sphinx source is in [docs/](docs/). To build the HTML documentation
+locally, use Python 3 and install the documentation-only dependency in a
+virtual environment:
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-docs.txt
+python -m sphinx -b html docs docs-site
+```
+
+Open [index.html](https://github.com/Patik05/BPC-DE2-project/blob/main/docs/_build/html/index.html) in a browser to read the
+generated documentation. On Windows, activate the environment with`.venv\Scripts\activate` instead of the `source` command. (the Sphinx documentation was generated on a Linux operating system.
+
 ## Used software
 Code runs on Micropython 1.29.0
 Used python files:
