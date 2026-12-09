@@ -69,7 +69,7 @@ The script scans the I2C0 bus to check that the display is at address `0x3C`, th
 
 ### HW-5108 Buzzer ([buzzer_test.py](tests/buzzer_test.py))
 
-The script switches the buzzer pin (GP13) on and off five times, 0.2 s on and 0.2 s off.
+The script switches the buzzer pin (GP13) on and off. It is repeated indefinitely, 100 ms on and 100 ms off.
 
 ### RGB LED ([rgb_led_test.py](tests/led_test.py))
 
