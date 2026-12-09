@@ -201,6 +201,7 @@ Extra visual danger indicator, that turns red when the distance of the sensor an
 - Github: Documentation, repository home.
 - VSCode: Home edits for the repository.
 - [cirkitdesigner](app.cirkitdesigner.com): Circuit diagram
+- Claude Opus 5.5
 
 ## References
 1. Micropython. [Micropython official site](https://micropython.org/)
