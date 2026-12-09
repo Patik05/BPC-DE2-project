@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Component API &#8212; BPC-DE2-project 1.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=f2a433a1"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="BPC-DE2 ultrasonic distance instrument" href="index.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="component-api">
+<h1>Component API<a class="headerlink" href="#component-api" title="Link to this heading">¶</a></h1>
+<p>The drivers in <code class="docutils literal notranslate"><span class="pre">src/</span></code> target MicroPython and physical I2C/GPIO hardware.
+Sphinx mocks MicroPython-only modules while importing these drivers to read
+their public interfaces; the documentation build does not communicate with
+hardware.</p>
+<section id="bme280-environmental-sensor">
+<h2>BME280 environmental sensor<a class="headerlink" href="#bme280-environmental-sensor" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">BME280</span></code> communicates with a BME280-compatible sensor over an existing
+MicroPython <code class="docutils literal notranslate"><span class="pre">machine.I2C</span></code> bus. The project wires the sensor to I2C1 at
+address <code class="docutils literal notranslate"><span class="pre">0x76</span></code>.</p>
+<p>Create a driver and read values as follows:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">machine</span><span class="w"> </span><span class="kn">import</span> <span class="n">I2C</span><span class="p">,</span> <span class="n">Pin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bme280</span><span class="w"> </span><span class="kn">import</span> <span class="n">BME280</span>
+
+<span class="n">bus</span> <span class="o">=</span> <span class="n">I2C</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">sda</span><span class="o">=</span><span class="n">Pin</span><span class="p">(</span><span class="mi">26</span><span class="p">),</span> <span class="n">scl</span><span class="o">=</span><span class="n">Pin</span><span class="p">(</span><span class="mi">27</span><span class="p">),</span> <span class="n">freq</span><span class="o">=</span><span class="mi">100_000</span><span class="p">)</span>
+<span class="n">sensor</span> <span class="o">=</span> <span class="n">BME280</span><span class="p">(</span><span class="n">bus</span><span class="p">)</span>
+<span class="n">temperature_c</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">temperature</span><span class="p">()</span>
+<span class="n">pressure_hpa</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">pressure</span><span class="p">()</span>
+<span class="n">humidity_percent</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">humidity</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Temperature is returned in degrees Celsius, pressure in hPa, and humidity in
+percent. <code class="docutils literal notranslate"><span class="pre">read_values()</span></code> returns a tuple of temperature, humidity, pressure,
+and estimated altitude, in that order. The raw read methods return uncalibrated
+sensor readings; the <code class="docutils literal notranslate"><span class="pre">read_temperature()</span></code>, <code class="docutils literal notranslate"><span class="pre">read_pressure()</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">read_humidity()</span></code> methods return compensated values in the driver’s native
+integer units.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="bme280.BME280">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">bme280.</span></span><span class="sig-name descname"><span class="pre">BME280</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">i2c</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">addr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">118</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bme280.BME280" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Read compensated environmental measurements from a BME280 sensor.</p>
+<p>Construct with a MicroPython I2C bus, then call the measurement methods
+for temperature (degrees Celsius), pressure (hPa), humidity (percent),
+or altitude (meters).</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="bme280.BME280.altitude">
+<span class="sig-name descname"><span class="pre">altitude</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sea_level_pressure_hpa</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1013.25</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bme280.BME280.altitude" title="Link to this definition">¶</a></dt>
+<dd><p>Return the approximative altitude in meters.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="bme280.BME280.humidity">
+<span class="sig-name descname"><span class="pre">humidity</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#bme280.BME280.humidity" title="Link to this definition">¶</a></dt>
+<dd><p>Return the humidity in percent.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="bme280.BME280.pressure">
+<span class="sig-name descname"><span class="pre">pressure</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#bme280.BME280.pressure" title="Link to this definition">¶</a></dt>
+<dd><p>Return the pressure in hPa.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="bme280.BME280.read_humidity">
+<span class="sig-name descname"><span class="pre">read_humidity</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#bme280.BME280.read_humidity" title="Link to this definition">¶</a></dt>
+<dd><p>Return compensated relative humidity in the driver’s native units.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="bme280.BME280.read_pressure">
+<span class="sig-name descname"><span class="pre">read_pressure</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#bme280.BME280.read_pressure" title="Link to this definition">¶</a></dt>
+<dd><p>Gets the compensated pressure in Pascals.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="bme280.BME280.read_raw_humidity">
+<span class="sig-name descname"><span class="pre">read_raw_humidity</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#bme280.BME280.read_raw_humidity" title="Link to this definition">¶</a></dt>
+<dd><p>Assumes that the temperature has already been read</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="bme280.BME280.read_raw_pressure">
+<span class="sig-name descname"><span class="pre">read_raw_pressure</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#bme280.BME280.read_raw_pressure" title="Link to this definition">¶</a></dt>
+<dd><p>Reads the raw (uncompensated) pressure level from the sensor.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="bme280.BME280.read_raw_temp">
+<span class="sig-name descname"><span class="pre">read_raw_temp</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#bme280.BME280.read_raw_temp" title="Link to this definition">¶</a></dt>
+<dd><p>Reads the raw (uncompensated) temperature from the sensor.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="bme280.BME280.read_temperature">
+<span class="sig-name descname"><span class="pre">read_temperature</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#bme280.BME280.read_temperature" title="Link to this definition">¶</a></dt>
+<dd><p>Get the compensated temperature in 0.01 of a degree celsius.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="bme280.BME280.read_values">
+<span class="sig-name descname"><span class="pre">read_values</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#bme280.BME280.read_values" title="Link to this definition">¶</a></dt>
+<dd><p>Read temperature, humidity, pressure, and altitude
+from the sensor.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="bme280.BME280.temperature">
+<span class="sig-name descname"><span class="pre">temperature</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#bme280.BME280.temperature" title="Link to this definition">¶</a></dt>
+<dd><p>Return the temperature in degrees.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="hc-sr04-ultrasonic-distance-sensor">
+<h2>HC-SR04 ultrasonic distance sensor<a class="headerlink" href="#hc-sr04-ultrasonic-distance-sensor" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">HCSR04</span></code> uses one output pin for the trigger and one input pin for the echo.
+The echo pin must be protected with a 1 kOhm resistor when used with the
+project’s Raspberry Pi Pico WH wiring. The default echo timeout is based on
+the sensor’s approximate maximum range. The project uses a 30,000
+microsecond timeout.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">hcsr04</span><span class="w"> </span><span class="kn">import</span> <span class="n">HCSR04</span>
+
+<span class="n">sensor</span> <span class="o">=</span> <span class="n">HCSR04</span><span class="p">(</span><span class="n">trigger_pin</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">echo_pin</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">echo_timeout_us</span><span class="o">=</span><span class="mi">30_000</span><span class="p">)</span>
+<span class="n">distance_cm</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">distance_cm</span><span class="p">()</span>
+<span class="n">distance_mm</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">distance_mm</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Distances are returned as a float in centimetres or an integer in millimetres.
+Pulse timeouts are represented by a maximum-range reading by this driver;
+hardware I/O errors may raise <code class="docutils literal notranslate"><span class="pre">OSError</span></code>.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="hcsr04.HCSR04">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">hcsr04.</span></span><span class="sig-name descname"><span class="pre">HCSR04</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trigger_pin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">echo_pin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">echo_timeout_us</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30000</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#hcsr04.HCSR04" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Driver to use the untrasonic sensor HC-SR04.
+The sensor range is between 2cm and 4m.</p>
+<p>The timeouts received listening to echo pin are converted to OSError(‘Out of range’)</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="hcsr04.HCSR04.distance_cm">
+<span class="sig-name descname"><span class="pre">distance_cm</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#hcsr04.HCSR04.distance_cm" title="Link to this definition">¶</a></dt>
+<dd><p>Get the distance in centimeters with floating point operations.
+It returns a float</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="hcsr04.HCSR04.distance_mm">
+<span class="sig-name descname"><span class="pre">distance_mm</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#hcsr04.HCSR04.distance_mm" title="Link to this definition">¶</a></dt>
+<dd><p>Get the distance in milimeters without floating point operations.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="sh1106-oled-display">
+<h2>SH1106 OLED display<a class="headerlink" href="#sh1106-oled-display" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">SH1106_I2C</span></code> draws into a MicroPython frame buffer and sends it to the
+display over I2C. The project uses a 128 by 64 display at address <code class="docutils literal notranslate"><span class="pre">0x3C</span></code>.
+The constructor expects an already-created <code class="docutils literal notranslate"><span class="pre">machine.I2C</span></code> object. Its
+<code class="docutils literal notranslate"><span class="pre">addr</span></code> argument selects the I2C address; <code class="docutils literal notranslate"><span class="pre">width</span></code> and <code class="docutils literal notranslate"><span class="pre">height</span></code> configure
+the framebuffer, while the display transfer implementation targets the
+driver’s 128 by 64 panel dimensions.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">machine</span><span class="w"> </span><span class="kn">import</span> <span class="n">I2C</span><span class="p">,</span> <span class="n">Pin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sh1106</span><span class="w"> </span><span class="kn">import</span> <span class="n">SH1106_I2C</span>
+
+<span class="n">bus</span> <span class="o">=</span> <span class="n">I2C</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">sda</span><span class="o">=</span><span class="n">Pin</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">scl</span><span class="o">=</span><span class="n">Pin</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">freq</span><span class="o">=</span><span class="mi">400_000</span><span class="p">)</span>
+<span class="n">display</span> <span class="o">=</span> <span class="n">SH1106_I2C</span><span class="p">(</span><span class="n">bus</span><span class="p">)</span>
+<span class="n">display</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">display</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Distance: 42 cm"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="n">display</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>The class inherits drawing methods such as <code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">text</span></code>, <code class="docutils literal notranslate"><span class="pre">pixel</span></code>,
+<code class="docutils literal notranslate"><span class="pre">rect</span></code>, and <code class="docutils literal notranslate"><span class="pre">fill_rect</span></code> from <code class="docutils literal notranslate"><span class="pre">framebuf.FrameBuffer</span></code>. Call <code class="docutils literal notranslate"><span class="pre">show()</span></code>
+after drawing to transfer the buffer to the display.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="sh1106.SH1106_I2C">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">sh1106.</span></span><span class="sig-name descname"><span class="pre">SH1106_I2C</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sh1106.SH1106_I2C" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">FrameBuffer</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="sh1106.SH1106_I2C.DEV_ADDR">
+<span class="sig-name descname"><span class="pre">DEV_ADDR</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">60</span></em><a class="headerlink" href="#sh1106.SH1106_I2C.DEV_ADDR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="sh1106.SH1106_I2C.HEIGHT">
+<span class="sig-name descname"><span class="pre">HEIGHT</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">64</span></em><a class="headerlink" href="#sh1106.SH1106_I2C.HEIGHT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="sh1106.SH1106_I2C.HIGH_COLUMN_ADDR">
+<span class="sig-name descname"><span class="pre">HIGH_COLUMN_ADDR</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">16</span></em><a class="headerlink" href="#sh1106.SH1106_I2C.HIGH_COLUMN_ADDR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="sh1106.SH1106_I2C.LOW_COLUMN_ADDR">
+<span class="sig-name descname"><span class="pre">LOW_COLUMN_ADDR</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></em><a class="headerlink" href="#sh1106.SH1106_I2C.LOW_COLUMN_ADDR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="sh1106.SH1106_I2C.PAGES">
+<span class="sig-name descname"><span class="pre">PAGES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8</span></em><a class="headerlink" href="#sh1106.SH1106_I2C.PAGES" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="sh1106.SH1106_I2C.PAGE_ADDRESS">
+<span class="sig-name descname"><span class="pre">PAGE_ADDRESS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">176</span></em><a class="headerlink" href="#sh1106.SH1106_I2C.PAGE_ADDRESS" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="sh1106.SH1106_I2C.WIDTH">
+<span class="sig-name descname"><span class="pre">WIDTH</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">128</span></em><a class="headerlink" href="#sh1106.SH1106_I2C.WIDTH" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sh1106.SH1106_I2C.contrast">
+<span class="sig-name descname"><span class="pre">contrast</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">val</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sh1106.SH1106_I2C.contrast" title="Link to this definition">¶</a></dt>
+<dd><p>Set the contrast of the OLED display.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>val</strong> – Contrast value (0 to 255).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sh1106.SH1106_I2C.poweroff">
+<span class="sig-name descname"><span class="pre">poweroff</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#sh1106.SH1106_I2C.poweroff" title="Link to this definition">¶</a></dt>
+<dd><p>Turn off the OLED display.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sh1106.SH1106_I2C.poweron">
+<span class="sig-name descname"><span class="pre">poweron</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#sh1106.SH1106_I2C.poweron" title="Link to this definition">¶</a></dt>
+<dd><p>Turn on the OLED display.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sh1106.SH1106_I2C.show">
+<span class="sig-name descname"><span class="pre">show</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#sh1106.SH1106_I2C.show" title="Link to this definition">¶</a></dt>
+<dd><p>Refresh the OLED display with the current buffer data.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sh1106.SH1106_I2C.show_logo">
+<span class="sig-name descname"><span class="pre">show_logo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">logo_x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logo_y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">text_x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">35</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">text_y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">line1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'MicroPython'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">line2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Raspberry'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">line3</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Brno'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sh1106.SH1106_I2C.show_logo" title="Link to this definition">¶</a></dt>
+<dd><p>Draw a stylized BUT Brno logo and its text at the given positions.</p>
+<p><a class="reference external" href="https://www.designportal.cz/clanky/aktualizovano-vut-v-brne-bude-mit-nove-logo/">https://www.designportal.cz/clanky/aktualizovano-vut-v-brne-bude-mit-nove-logo/</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sh1106.SH1106_I2C.sleep">
+<span class="sig-name descname"><span class="pre">sleep</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sh1106.SH1106_I2C.sleep" title="Link to this definition">¶</a></dt>
+<dd><p>Put the OLED display into sleep mode or wake it up.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sh1106.SH1106_I2C.write_cmd">
+<span class="sig-name descname"><span class="pre">write_cmd</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmd</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sh1106.SH1106_I2C.write_cmd" title="Link to this definition">¶</a></dt>
+<dd><p>Write a command byte to the SH1106 OLED display.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cmd</strong> – The command byte to be sent to the display.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sh1106.SH1106_I2C.write_data">
+<span class="sig-name descname"><span class="pre">write_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sh1106.SH1106_I2C.write_data" title="Link to this definition">¶</a></dt>
+<dd><p>Write a data buffer to the SH1106 OLED display.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – A byte array containing the data to be sent.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<p>The module-level <code class="docutils literal notranslate"><span class="pre">demo()</span></code> function is a hardware demonstration and is not
+run as part of the documentation build.</p>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">BPC-DE2-project</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Component API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#bme280-environmental-sensor">BME280 environmental sensor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#hc-sr04-ultrasonic-distance-sensor">HC-SR04 ultrasonic distance sensor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#sh1106-oled-display">SH1106 OLED display</a></li>
+</ul>
+</li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="index.html" title="previous chapter">BPC-DE2 ultrasonic distance instrument</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="_sources/components.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>
