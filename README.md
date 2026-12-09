@@ -13,7 +13,7 @@ Project for the bachelor subject Digital Electronics 2, 2026 <br>
 Modern real-world vehicles (like cars) use sensors in order to detect a possible obstacle in the cars way and warn the driver of a possible colision. But not all situations are ideal and ultrasound sensors can have problems with detection.
 
 ##  Main objective/problem
-This project measures distance at a steady interval and shows the result via visual near/far indication danger bar on the OLED display. When the distance gets too small then a buzzer makes a noise. Also, the project implements a barometer that increases the ultrasound sensor accuracy when temperature changes.
+This project measures distance at a steady interval and shows the result via visual near/far indication danger bar on the OLED display. When the distance gets too small then a buzzer makes a noise. Also, the project implements a barometer that changes the ultrasound sensor accuracy when temperature changes.
 
 
 ## Circuit diagram/schematics
@@ -55,23 +55,23 @@ flowchart LR
 
 Each component was tested on its own with a short script before it was connected to the main program.
 
-### BMP/BME280 Barometric pressure sensor ([bmpbme280_test.py](src/tests/bmpbme280_test.py))
+### BMP/BME280 Barometric pressure sensor ([bmpbme280_test.py](tests/bmpbme280_test.py))
 
 The script scans the I2C1 bus to check that the sensor is at address `0x76`, then reads the temperature and pressure five times, once per second, and prints them.
 
-### HY-SRF05 Ultrasound sensor ([hcsr04_test.py](src/tests/hcsr04_test.py))
+### HY-SRF05 Ultrasound sensor ([hcsr04_test.py](tests/hcsr04_test.py))
 
 The script measures the distance ten times, every 0.5 s, and prints it in cm while a hand moves in front of the sensor.
 
-### OLED Display ([sh1106_test.py](src/tests/sh1106_test.py))
+### OLED Display ([sh1106_test.py](tests/sh1106_test.py))
 
 The script scans the I2C0 bus to check that the display is at address `0x3C`, then writes "OLED test OK" on the screen.
 
-### HW-5108 Buzzer ([buzzer_test.py](src/tests/buzzer_test.py))
+### HW-5108 Buzzer ([buzzer_test.py](tests/buzzer_test.py))
 
 The script switches the buzzer pin (GP13) on and off five times, 0.2 s on and 0.2 s off.
 
-### RGB LED ([rgb_led_test.py](src/tests/led_test.py))
+### RGB LED ([rgb_led_test.py](tests/led_test.py))
 
 The script turns on the red (GP14), green (GP15) and blue (GP16) channel one after another, each for one second.
 
