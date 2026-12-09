@@ -76,11 +76,10 @@ The script switches the buzzer pin (GP13) on and off. It is repeated indefinitel
 The script turns on the red (GP14), green (GP15) and blue (GP16) channel one after another, each for one second.
 
 ## How to run
-- First, it is required to have the latest Micropython extension be donwloaded. Either the use of code editors like VSCode or Thonny will do.
-- Connect the board to the computer via USB and then use the donwloaded Micropython extension to connect the board the code editor.
-- Import the libraries on the board
-- Run the [main.py](src/main.py) with the Micropython extension (not F5, but instead the "Run" command on the bottom of the editor)
-Not sure which libraries? All of the libraries included in this repository is enough.
+- First, it is required to have the latest Micropython firmware in the Pico [MicroPython 1.29.0 pro Pico W](https://micropython.org/download/RPI_PICO_W/).
+- Connect the board to the computer via USB and then use the downloaded Micropython extension to connect the board the code editor.
+- Copy the contents of src/ folder onto the board except [main.py](src/main.py).
+- Open the [main.py](src/main.py) in the editor and run (for VSCode, not simply pressing F5, but instead the "Run" command on the bottom left of the editor)
 
 ## Used software
 Code runs on Micropython 1.29.0
@@ -91,7 +90,7 @@ The function serves to run the main part of the program, using all the project l
 
 #### bme280.py
 
-[Imported library](https://randomnerdtutorials.com/micropython-bme280-esp32-esp8266/). It defines the readings on the BME/BMP/BME280 module and helps us get the current temperature.
+[Imported library](https://randomnerdtutorials.com/micropython-bme280-esp32-esp8266/). It defines the readings on the BME/BMP280 module and helps us get the current temperature.
 
 #### hcsr04.py
 
@@ -129,6 +128,7 @@ All time constants are defined at the top of [main.py](src/main.py). The main lo
 | I2C0 (OLED) | 400 kHz | Bus frequency of the display. |
 | I2C1 (BMP/BME280) | 100 kHz | Bus frequency of the temperature sensor. |
 | RGB LED PWM | 1 kHz | PWM frequency of the LED channels. |
+
 
 ## Used hardware
 The code runs on the <b>Raspberry Pi Pico WH © 2022</b>.
